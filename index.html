@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LifeBridge — yoshlar uchun bepul kurslar, grant va stipendiyalar, tanlov va olimpiadalar hamda shaxsiy maqsadlar va rejalarni boshqarish platformasi." />
+  <title>LifeBridge — Yoshlar uchun imkoniyatlar platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Yuqori navigatsiya -->
+  <header class="navbar" id="top">
+    <div class="container navbar-inner">
+      <a href="#bosh-sahifa" class="brand" data-nav="home" aria-label="LifeBridge bosh sahifa">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16c2.5-6 13.5-6 16 0" />
+            <path d="M2 16h20" />
+            <path d="M7 16v3" />
+            <path d="M17 16v3" />
+            <circle cx="12" cy="7" r="2.5" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>LifeBridge</strong>
+          <small>Imkoniyatlar ko‘prigi</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Asosiy menyu">
+        <button class="nav-link active" data-section="home" type="button">Bosh sahifa</button>
+        <button class="nav-link" data-section="courses" type="button">Bepul kurslar</button>
+        <button class="nav-link" data-section="grants" type="button">Grantlar</button>
+        <button class="nav-link" data-section="olympiads" type="button">Tanlov va olimpiadalar</button>
+        <button class="nav-link" data-section="planner" type="button">
+          Maqsadlar va rejalar
+          <span class="nav-badge" id="navGoalCount">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Mavzuni o‘zgartirish" aria-label="Yorug‘ yoki qorong‘u rejim">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="btn btn-primary btn-sm hide-mobile" id="quickAddGoalBtn" type="button">+ Yangi maqsad</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BOSH SAHIFA / HERO -->
+    <section class="hero" id="heroSection">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-tag">Yoshlar uchun yagona imkoniyatlar maydoni</span>
+          <h1>Kelajagingiz sari <span>ishonchli ko‘prik</span></h1>
+          <p class="hero-subtitle">
+            Eng sara bepul kurslarni toping, nufuzli grant va stipendiyalardan xabardor bo‘ling,
+            xalqaro hamda respublika olimpiadalarida qatnashing va shaxsiy rivojlanish rejangizni bir joyda boshqaring.
+          </p>
+
+          <div class="hero-search">
+            <div class="search-input-wrap">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="globalSearchInput" placeholder="Kurs, grant, olimpiada yoki yo‘nalish qidiring (masalan: Python, IELTS, El-Yurt Umidi)..." autocomplete="off" />
+            </div>
+            <button class="btn btn-primary" id="globalSearchBtn" type="button">Qidirish</button>
+          </div>
+
+          <div class="hero-quick-tags">
+            <span>Mashhur so‘rovlar:</span>
+            <button class="quick-chip" data-query="Python" type="button">Python</button>
+            <button class="quick-chip" data-query="100% grant" type="button">100% grant</button>
+            <button class="quick-chip" data-query="Olimpiada" type="button">Olimpiada</button>
+            <button class="quick-chip" data-query="Ingliz tili" type="button">Ingliz tili</button>
+            <button class="quick-chip" data-query="Hakaton" type="button">Hakaton</button>
+          </div>
+        </div>
+
+        <div class="hero-stats-panel">
+          <div class="stats-grid">
+            <button class="stat-card" data-jump="courses" type="button">
+              <div class="stat-icon blue">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <div class="stat-info">
+                <strong id="statCoursesCount">0</strong>
+                <span>Bepul kurslar</span>
+              </div>
+            </button>
+
+            <button class="stat-card" data-jump="grants" type="button">
+              <div class="stat-icon emerald">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div class="stat-info">
+                <strong id="statGrantsCount">0</strong>
+                <span>Grant va stipendiyalar</span>
+              </div>
+            </button>
+
+            <button class="stat-card" data-jump="olympiads" type="button">
+              <div class="stat-icon amber">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              </div>
+              <div class="stat-info">
+                <strong id="statOlympiadsCount">0</strong>
+                <span>Tanlov va olimpiadalar</span>
+              </div>
+            </button>
+
+            <button class="stat-card" data-jump="planner" type="button">
+              <div class="stat-icon violet">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </div>
+              <div class="stat-info">
+                <strong id="statGoalsCount">0</strong>
+                <span>Faol maqsadlaringiz</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="upcoming-box">
+            <div class="upcoming-header">
+              <span>Yaqinlashayotgan muddatlar</span>
+              <button class="text-link" data-jump="grants" type="button">Barchasi →</button>
+            </div>
+            <ul class="upcoming-list" id="upcomingList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG BO'LIMI (Kurslar, Grantlar, Olimpiadalar, Umumiy qidiruv) -->
+    <section class="section" id="catalogSection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="catalogTitle">Tavsiya etilgan imkoniyatlar</h2>
+            <p id="catalogSubtitle">Sizning rivojlanishingiz uchun saralangan dolzarb dasturlar</p>
+          </div>
+          <div class="catalog-header-actions">
+            <button class="btn btn-outline btn-sm" id="showSavedOnlyBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              Saqlanganlar (<span id="savedBadgeCount">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtrlar paneli -->
+        <div class="filters-bar">
+          <div class="filter-tabs" id="categoryTabs" role="tablist" aria-label="Kategoriya bo‘yicha filtrlash">
+            <button class="filter-tab active" data-category="all" type="button">Barchasi</button>
+            <button class="filter-tab" data-category="course" type="button">Bepul kurslar</button>
+            <button class="filter-tab" data-category="grant" type="button">Grant va stipendiyalar</button>
+            <button class="filter-tab" data-category="olympiad" type="button">Tanlov va olimpiadalar</button>
+          </div>
+
+          <div class="filter-controls">
+            <select id="fieldFilter" class="select-control" aria-label="Yo‘nalish">
+              <option value="all">Barcha yo‘nalishlar</option>
+              <option value="IT va Dasturlash">IT va Dasturlash</option>
+              <option value="Tillar">Tillar va IELTS</option>
+              <option value="Ta'lim va Grant">Oliy ta’lim va Grant</option>
+              <option value="Biznes va Startap">Biznes va Startap</option>
+              <option value="Fan va Matematika">Fan va Matematika</option>
+              <option value="Dizayn">Dizayn</option>
+            </select>
+
+            <select id="languageFilter" class="select-control" aria-label="Til">
+              <option value="all">Barcha tillar</option>
+              <option value="O‘zbekcha">O‘zbekcha</option>
+              <option value="Inglizcha">Inglizcha</option>
+              <option value="Ruscha / Inglizcha">Ruscha / Inglizcha</option>
+            </select>
+
+            <select id="sortFilter" class="select-control" aria-label="Saralash">
+              <option value="featured">Saralanganlar</option>
+              <option value="deadline">Eng yaqin muddat</option>
+              <option value="title">Nomi (A–Z)</option>
+            </select>
+
+            <button class="btn btn-ghost btn-sm" id="resetFiltersBtn" type="button" hidden>Tozalash</button>
+          </div>
+        </div>
+
+        <div class="results-meta" id="resultsMeta"></div>
+
+        <!-- Kartochkalar to‘ri -->
+        <div class="cards-grid" id="opportunitiesGrid"></div>
+
+        <!-- Bo‘sh holat -->
+        <div class="empty-state" id="catalogEmptyState" hidden>
+          <div class="empty-icon">🔍</div>
+          <h3>Hech qanday imkoniyat topilmadi</h3>
+          <p>Qidiruv so‘zini o‘zgartirib ko‘ring yoki filtrlarni tozalang.</p>
+          <button class="btn btn-primary" id="emptyResetBtn" type="button">Filtrlarni tozalash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAQSADLAR VA REJALAR BO'LIMI -->
+    <section class="section planner-section" id="plannerSection" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Shaxsiy maqsadlar va rejalar</h2>
+            <p>Maqsadlaringizni yozing, kichik bosqichlarga bo‘ling va natijani kuzatib boring (brauzerda avtomatik saqlanadi).</p>
+          </div>
+          <div class="planner-actions">
+            <button class="btn btn-outline btn-sm" id="exportDataBtn" type="button" title="Ma’lumotlarni JSON fayl sifatida yuklab olish">Eksport</button>
+            <label class="btn btn-outline btn-sm file-upload-btn" title="JSON zaxiradan tiklash">
+              Import
+              <input type="file" id="importDataInput" accept="application/json" hidden />
+            </label>
+            <button class="btn btn-primary" id="addGoalBtn" type="button">+ Yangi maqsad qo‘shish</button>
+          </div>
+        </div>
+
+        <!-- Maqsadlar statistikasi -->
+        <div class="planner-summary">
+          <div class="summary-card">
+            <span class="summary-label">Jami maqsadlar</span>
+            <strong id="plannerTotalCount">0</strong>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Jarayonda</span>
+            <strong id="plannerInProgressCount">0</strong>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Bajarilgan</span>
+            <strong id="plannerDoneCount">0</strong>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Saqlangan imkoniyatlar</span>
+            <strong id="plannerSavedCount">0</strong>
+          </div>
+        </div>
+
+        <div class="planner-layout">
+          <!-- Chap ustun: Maqsadlar ro‘yxati -->
+          <div class="planner-main">
+            <div class="planner-toolbar">
+              <div class="filter-tabs" id="goalStatusTabs">
+                <button class="filter-tab active" data-goal-status="all" type="button">Barchasi</button>
+                <button class="filter-tab" data-goal-status="planned" type="button">Rejada</button>
+                <button class="filter-tab" data-goal-status="in-progress" type="button">Jarayonda</button>
+                <button class="filter-tab" data-goal-status="completed" type="button">Bajarildi</button>
+              </div>
+            </div>
+
+            <div class="goals-list" id="goalsList"></div>
+
+            <div class="empty-state" id="goalsEmptyState" hidden>
+              <div class="empty-icon">🎯</div>
+              <h3>Hozircha maqsadlar qo‘shilmagan</h3>
+              <p>O‘zingiz uchun yangi maqsad yarating yoki katalogdagi biror kurs/grantni “Maqsadga qo‘shish” tugmasi orqali rejalashtiring.</p>
+              <button class="btn btn-primary" id="emptyAddGoalBtn" type="button">+ Birinchi maqsadni qo‘shish</button>
+            </div>
+          </div>
+
+          <!-- O‘ng ustun: Saqlangan imkoniyatlar -->
+          <aside class="planner-sidebar">
+            <div class="sidebar-card">
+              <div class="sidebar-card-header">
+                <h3>Saqlangan imkoniyatlar</h3>
+                <span class="badge-pill" id="sidebarSavedCount">0</span>
+              </div>
+              <p class="sidebar-hint">Yoqqan kurs, grant yoki olimpiadalarni saqlab qo‘ying va 1 klik bilan maqsadga aylantiring.</p>
+              <div class="saved-mini-list" id="savedMiniList"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>LifeBridge</strong>
+        <p>Yoshlar uchun bepul ta’lim, grantlar, olimpiadalar va shaxsiy rejalashtirish platformasi.</p>
+      </div>
+      <div class="footer-links">
+        <button class="footer-link-btn" data-section="home" type="button">Bosh sahifa</button>
+        <button class="footer-link-btn" data-section="courses" type="button">Kurslar</button>
+        <button class="footer-link-btn" data-section="grants" type="button">Grantlar</button>
+        <button class="footer-link-btn" data-section="olympiads" type="button">Olimpiadalar</button>
+        <button class="footer-link-btn" data-section="planner" type="button">Maqsadlar</button>
+      </div>
+      <div class="footer-note">
+        <span>© <span id="currentYear">2026</span> LifeBridge. Barcha ma’lumotlar o‘quv va yo‘naltiruvchi maqsadlarda jamlangan.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- IMKONIYAT BATAFSIL MODALI -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div class="modal-badges" id="detailModalBadges"></div>
+        <button class="modal-close" data-close-modal="detailModal" type="button" aria-label="Yopish">✕</button>
+      </div>
+      <div class="modal-body">
+        <h2 id="detailModalTitle"></h2>
+        <p class="modal-organizer" id="detailModalOrganizer"></p>
+        <p class="modal-desc" id="detailModalDesc"></p>
+
+        <div class="detail-meta-grid" id="detailModalMeta"></div>
+
+        <div class="detail-columns">
+          <div class="detail-box">
+            <h4>Asosiy imtiyozlar</h4>
+            <ul id="detailModalBenefits"></ul>
+          </div>
+          <div class="detail-box">
+            <h4>Talablar va shartlar</h4>
+            <ul id="detailModalRequirements"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="detailBookmarkBtn" type="button">Saqlash</button>
+        <button class="btn btn-secondary" id="detailToGoalBtn" type="button">Maqsadga qo‘shish</button>
+        <a class="btn btn-primary" id="detailOfficialLink" href="#" target="_blank" rel="noopener noreferrer">Rasmiy sahifaga o‘tish ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAQSAD QO'SHISH / TAHRIRLASH MODALI -->
+  <div class="modal-backdrop" id="goalModal" hidden role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="goalModalTitle">Yangi maqsad qo‘shish</h2>
+        <button class="modal-close" data-close-modal="goalModal" type="button" aria-label="Yopish">✕</button>
+      </div>
+      <form id="goalForm">
+        <div class="modal-body">
+          <input type="hidden" id="goalIdInput" />
+
+          <div class="form-group">
+            <label for="goalTitleInput">Maqsad nomi *</label>
+            <input type="text" id="goalTitleInput" required maxlength="120" placeholder="Masalan: IELTS 7.5 olish yoki Python kursini tugatish" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="goalCategoryInput">Yo‘nalish</label>
+              <select id="goalCategoryInput">
+                <option value="Kurs">Bepul kurs</option>
+                <option value="Grant">Grant / Stipendiya</option>
+                <option value="Olimpiada">Tanlov / Olimpiada</option>
+                <option value="Shaxsiy">Shaxsiy rivojlanish</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="goalPriorityInput">Muhimlik darajasi</label>
+              <select id="goalPriorityInput">
+                <option value="high">Yuqori</option>
+                <option value="medium" selected>O‘rta</option>
+                <option value="low">Past</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="goalDeadlineInput">Maqsad muddati</label>
+              <input type="date" id="goalDeadlineInput" />
+            </div>
+
+            <div class="form-group">
+              <label for="goalStatusInput">Holati</label>
+              <select id="goalStatusInput">
+                <option value="planned">Rejada</option>
+                <option value="in-progress">Jarayonda</option>
+                <option value="completed">Bajarildi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="goalNotesInput">Izoh / Qisqa reja</label>
+            <textarea id="goalNotesInput" rows="2" maxlength="400" placeholder="Nima uchun bu maqsad muhim? Qaysi resurslardan foydalanasiz?"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="goalStepsInput">Harakat bosqichlari (har bir qator — bitta vazifa)</label>
+            <textarea id="goalStepsInput" rows="4" placeholder="Ro‘yxatdan o‘tish&#10;Haftasiga 3 ta dars ko‘rish&#10;Amaliy loyiha tayyorlash"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="goalModal" type="button">Bekor qilish</button>
+          <button class="btn btn-primary" type="submit">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BILDIRISHNOMA (TOAST) -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
